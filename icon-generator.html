@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px;
+            background: white;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Send to Play Books - Icon Generator</h1>
+    <div class="container">
+        <div>
+            <h3>128x128</h3>
+            <canvas id="icon128" width="128" height="128"></canvas>
+        </div>
+        <div>
+            <h3>48x48</h3>
+            <canvas id="icon48" width="48" height="48"></canvas>
+        </div>
+        <div>
+            <h3>16x16</h3>
+            <canvas id="icon16" width="16" height="16"></canvas>
+        </div>
+    </div>
+    <button onclick="downloadAll()">Download All Icons</button>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+
+            // Google blue
+            ctx.fillStyle = '#1a73e8';
+
+            // Draw rounded rectangle (book)
+            const padding = size / 8;
+            const radius = size / 10;
+            const x = padding;
+            const y = padding;
+            const width = size - 2 * padding;
+            const height = size - 2 * padding;
+
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+
+            // Draw book spine
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = Math.max(1, size / 32);
+            ctx.beginPath();
+            ctx.moveTo(size / 3, padding);
+            ctx.lineTo(size / 3, size - padding);
+            ctx.stroke();
+
+            // Draw upload arrow
+            const arrowSize = size / 3;
+            const arrowX = size - padding - arrowSize / 2;
+            const arrowY = padding + arrowSize / 2;
+
+            ctx.fillStyle = 'white';
+
+            // Arrow shaft
+            const shaftWidth = Math.max(2, size / 16);
+            ctx.fillRect(arrowX - shaftWidth / 2, arrowY, shaftWidth, arrowSize / 2);
+
+            // Arrow head (triangle)
+            const headSize = arrowSize / 3;
+            ctx.beginPath();
+            ctx.moveTo(arrowX, arrowY - headSize / 2);
+            ctx.lineTo(arrowX - headSize / 2, arrowY + headSize / 2);
+            ctx.lineTo(arrowX + headSize / 2, arrowY + headSize / 2);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Draw all icons
+        drawIcon(document.getElementById('icon128'));
+        drawIcon(document.getElementById('icon48'));
+        drawIcon(document.getElementById('icon16'));
+
+        function downloadAll() {
+            ['icon128', 'icon48', 'icon16'].forEach(id => {
+                const canvas = document.getElementById(id);
+                const link = document.createElement('a');
+                link.download = id + '.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+
+</html>

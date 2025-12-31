@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            width: 300px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 15px;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin-top: 0;
+            color: #1a73e8;
+        }
+
+        .step {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .icon {
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #666;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Send to Play Books</h1>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <button id="send-page-btn" style="
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+            font-weight: bold;
+        ">Send This Page to Play Books</button>
+        <div id="msg" style="margin-top:8px; font-size:12px; color:#666; min-height:16px;"></div>
+    </div>
+
+    <div class="step">
+        <strong>How it works:</strong>
+        <p>1. Click the button above.</p>
+        <p>2. We convert this page to an EPUB.</p>
+        <p>3. We open the Upload page for you.</p>
+    </div>
+
+    <div class="footer">
+        <div style="margin-bottom: 8px;">Works on Gmail, News sites, and Blogs.</div>
+        <a href="https://buymeacoffee.com/stat" target="_blank" style="
+            display: inline-flex;
+            align-items: center;
+            background-color: #FFDD00;
+            color: #000000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 11px;
+        ">
+            <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee"
+                style="height: 15px; margin-right: 5px;">
+            Buy me a coffee
+        </a>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

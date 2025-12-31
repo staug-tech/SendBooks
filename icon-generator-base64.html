@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Icon Generator</title>
+</head>
+
+<body>
+    <h1>Generating Icons...</h1>
+    <div id="status"></div>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <script>
+        function drawIcon(size) {
+            const canvas = document.getElementById('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+
+            // Google blue
+            ctx.fillStyle = '#1a73e8';
+
+            // Draw rounded rectangle (book)
+            const padding = size / 8;
+            const radius = size / 10;
+            const x = padding;
+            const y = padding;
+            const width = size - 2 * padding;
+            const height = size - 2 * padding;
+
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+
+            // Draw book spine
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = Math.max(1, size / 32);
+            ctx.beginPath();
+            ctx.moveTo(size / 3, padding);
+            ctx.lineTo(size / 3, size - padding);
+            ctx.stroke();
+
+            // Draw upload arrow
+            const arrowSize = size / 3;
+            const arrowX = size - padding - arrowSize / 2;
+            const arrowY = padding + arrowSize / 2;
+
+            ctx.fillStyle = 'white';
+
+            // Arrow shaft
+            const shaftWidth = Math.max(2, size / 16);
+            ctx.fillRect(arrowX - shaftWidth / 2, arrowY, shaftWidth, arrowSize / 2);
+
+            // Arrow head (triangle)
+            const headSize = arrowSize / 3;
+            ctx.beginPath();
+            ctx.moveTo(arrowX, arrowY - headSize / 2);
+            ctx.lineTo(arrowX - headSize / 2, arrowY + headSize / 2);
+            ctx.lineTo(arrowX + headSize / 2, arrowY + headSize / 2);
+            ctx.closePath();
+            ctx.fill();
+
+            return canvas.toDataURL('image/png');
+        }
+
+        // Generate all icons and display base64 data
+        const icons = {
+            icon16: drawIcon(16),
+            icon48: drawIcon(48),
+            icon128: drawIcon(128)
+        };
+
+        document.getElementById('status').innerHTML = `
+            <h2>Icons Generated!</h2>
+            <p>Copy the base64 data below for each icon:</p>
+            <h3>icon16.png</h3>
+            <textarea style="width:100%; height:100px;">${icons.icon16}</textarea>
+            <h3>icon48.png</h3>
+            <textarea style="width:100%; height:100px;">${icons.icon48}</textarea>
+            <h3>icon128.png</h3>
+            <textarea style="width:100%; height:100px;">${icons.icon128}</textarea>
+        `;
+
+        // Also log to console for easy copying
+        console.log('icon16:', icons.icon16);
+        console.log('icon48:', icons.icon48);
+        console.log('icon128:', icons.icon128);
+    </script>
+</body>
+
+</html>
