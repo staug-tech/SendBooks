@@ -15,7 +15,7 @@ A Chrome extension that lets you send Gmail newsletters and web articles directl
 
 1.  **Clone the repository**:
     ```bash
-    git clone https://github.com/staug-tech/send-to-play-books.git
+    git clone https://github.com/staug-tech/SendBooks.git
     ```
 2.  Open **Google Chrome**.
 3.  Go to `chrome://extensions`.
